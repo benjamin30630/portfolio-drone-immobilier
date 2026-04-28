@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact — Studio Aérien</title>
+<meta name="description" content="Demandez un devis personnalisé pour la mise en valeur aérienne de votre bien immobilier.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="container row">
+    <a href="index.html" class="brand">Studio<span>·</span>Aérien</a>
+    <button class="burger" aria-label="Menu">☰</button>
+    <ul>
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="projets.html">Projets</a></li>
+      <li><a href="a-propos.html">À propos</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow reveal">Contact</span>
+    <h1 class="reveal d1">Parlons de votre <em style="font-style:italic;color:var(--gold-soft)">prochain projet.</em></h1>
+    <p class="reveal d2">Décrivez-nous votre bien et vos objectifs : nous revenons vers vous sous 24h avec une proposition adaptée à la nature du projet, au calendrier souhaité et au niveau de livrables attendu.</p>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="contact-grid">
+
+      <aside class="contact-info reveal">
+        <h2>Une réponse soignée, sous 24h.</h2>
+        <p>Chaque demande est étudiée personnellement. Nous privilégions des collaborations exigeantes, où l'image fait la différence.</p>
+
+        <div class="info-item">
+          <span class="l">Disponibilité</span>
+          <p>Interventions sur la France entière et l'Europe — week-ends et heures dorées privilégiées.</p>
+        </div>
+        <div class="info-item">
+          <span class="l">Engagement</span>
+          <p>Confidentialité absolue, livrables haute définition, droits d'usage négociés pour vos campagnes.</p>
+        </div>
+        <div class="info-item">
+          <span class="l">Réponse</span>
+          <p>Devis personnalisé envoyé sous 24h ouvrées après réception du brief.</p>
+        </div>
+      </aside>
+
+      <div class="reveal d1">
+        <form id="contactForm" novalidate>
+          <div class="row-2">
+            <div class="field">
+              <input type="text" id="firstname" name="firstname" placeholder=" " required>
+              <label for="firstname">Prénom</label>
+            </div>
+            <div class="field">
+              <input type="text" id="lastname" name="lastname" placeholder=" " required>
+              <label for="lastname">Nom</label>
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <input type="email" id="email" name="email" placeholder=" " required>
+              <label for="email">Email</label>
+            </div>
+            <div class="field">
+              <input type="tel" id="phone" name="phone" placeholder=" ">
+              <label for="phone">Téléphone</label>
+            </div>
+          </div>
+
+          <div class="field">
+            <input type="text" id="company" name="company" placeholder=" ">
+            <label for="company">Société / Agence (facultatif)</label>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <select id="type" name="type" required>
+                <option value="" disabled selected hidden></option>
+                <option>Photographie aérienne</option>
+                <option>Vidéo cinématique</option>
+                <option>Visite immersive complète</option>
+                <option>Projet sur mesure</option>
+              </select>
+              <label for="type">Type de prestation</label>
+            </div>
+            <div class="field">
+              <select id="budget" name="budget" required>
+                <option value="" disabled selected hidden></option>
+                <option>Moins de 1 000 €</option>
+                <option>1 000 € — 3 000 €</option>
+                <option>3 000 € — 8 000 €</option>
+                <option>Au-delà de 8 000 €</option>
+              </select>
+              <label for="budget">Budget estimé</label>
+            </div>
+          </div>
+
+          <div class="field">
+            <input type="text" id="location" name="location" placeholder=" " required>
+            <label for="location">Localisation du bien</label>
+          </div>
+
+          <div class="field">
+            <textarea id="message" name="message" placeholder=" " required></textarea>
+            <label for="message">Décrivez votre projet</label>
+          </div>
+
+          <label class="consent">
+            <input type="checkbox" required>
+            <span>J'accepte d'être recontacté par Studio Aérien au sujet de ma demande. Mes informations restent strictement confidentielles.</span>
+          </label>
+
+          <button type="submit" class="btn btn-primary">Envoyer ma demande</button>
+        </form>
+
+        <div class="success">
+          <h3 style="margin-bottom:.8rem;color:var(--gold)">Message envoyé.</h3>
+          <p>Merci pour votre confiance. Nous revenons vers vous sous 24 heures avec une proposition personnalisée.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container row">
+    <p>© 2026 Studio Aérien — Photographie & Vidéo Drone Immobilier</p>
+    <div class="social">
+      <a href="projets.html">Projets</a>
+      <a href="a-propos.html">À propos</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>

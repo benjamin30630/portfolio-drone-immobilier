@@ -1,0 +1,175 @@
+:root{
+  --bg:#0b0b0c;
+  --bg-2:#111114;
+  --cream:#f4efe6;
+  --muted:#9a948a;
+  --gold:#c9a96a;
+  --gold-soft:#d9bd8a;
+  --line:rgba(244,239,230,.12);
+  --maxw:1280px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--cream);font-family:"Inter",system-ui,-apple-system,sans-serif;font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased}
+img,video{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{font-family:"Playfair Display",Georgia,serif;font-weight:400;letter-spacing:-.01em;line-height:1.1}
+h1{font-size:clamp(2.4rem,6vw,5.2rem)}
+h2{font-size:clamp(1.9rem,4vw,3.4rem)}
+h3{font-size:clamp(1.3rem,2vw,1.7rem)}
+p{color:var(--cream);opacity:.85;font-size:1.02rem}
+.container{max-width:var(--maxw);margin:0 auto;padding:0 clamp(1.2rem,4vw,3rem)}
+section{padding:clamp(4rem,9vw,8rem) 0}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:1.2rem 0;transition:background .3s var(--ease),backdrop-filter .3s,border-color .3s;border-bottom:1px solid transparent}
+.nav.scrolled{background:rgba(11,11,12,.78);backdrop-filter:blur(14px);border-color:var(--line)}
+.nav .row{display:flex;align-items:center;justify-content:space-between}
+.brand{font-family:"Playfair Display",serif;font-size:1.35rem;letter-spacing:.04em}
+.brand span{color:var(--gold)}
+.nav ul{display:flex;gap:2rem;list-style:none}
+.nav a{font-size:.88rem;letter-spacing:.06em;text-transform:uppercase;opacity:.8;transition:opacity .2s,color .2s}
+.nav a:hover,.nav a.active{opacity:1;color:var(--gold)}
+.burger{display:none;background:none;border:none;color:var(--cream);cursor:pointer;font-size:1.4rem}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;padding-top:5rem}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,12,.55),rgba(11,11,12,.85)),url("../../Drone%20Villa%20Sud%20de%20la%20france/ChatGPT%20Image%2028%20avr.%202026%2C%2012_33_02.jpeg") center/cover no-repeat;z-index:-1;transform:scale(1.05);animation:slowZoom 18s var(--ease) forwards}
+@keyframes slowZoom{to{transform:scale(1)}}
+.hero .eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:.32em;font-size:.78rem;margin-bottom:1.5rem}
+.hero h1{max-width:14ch;margin-bottom:1.5rem}
+.hero h1 em{font-style:italic;color:var(--gold-soft)}
+.hero p.lead{max-width:52ch;font-size:1.12rem;margin-bottom:2.5rem;opacity:.92}
+.hero .cta-row{display:flex;gap:1rem;flex-wrap:wrap}
+.scroll-cue{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;opacity:.6;display:flex;flex-direction:column;align-items:center;gap:.6rem}
+.scroll-cue::after{content:"";width:1px;height:40px;background:var(--cream);animation:cue 2s var(--ease) infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:.7rem;padding:1rem 1.8rem;font-size:.82rem;letter-spacing:.18em;text-transform:uppercase;border:1px solid var(--gold);color:var(--cream);transition:all .35s var(--ease);cursor:pointer;background:transparent;font-family:inherit}
+.btn::after{content:"→";transition:transform .35s var(--ease)}
+.btn:hover::after{transform:translateX(5px)}
+.btn-primary{background:var(--gold);color:#0b0b0c}
+.btn-primary:hover{background:var(--gold-soft);border-color:var(--gold-soft)}
+.btn-ghost:hover{background:var(--gold);color:#0b0b0c}
+
+/* SECTION HEAD */
+.s-head{margin-bottom:4rem;max-width:780px}
+.s-head .eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:.3em;font-size:.78rem;margin-bottom:1.2rem;display:block}
+.s-head h2{margin-bottom:1.2rem}
+.s-head p{font-size:1.08rem;max-width:60ch}
+
+/* SERVICES */
+.services{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.svc{background:var(--bg-2);padding:2.6rem 2rem;transition:background .4s var(--ease)}
+.svc:hover{background:var(--bg)}
+.svc .num{font-family:"Playfair Display",serif;color:var(--gold);font-size:1.3rem;margin-bottom:1.5rem;font-style:italic}
+.svc h3{margin-bottom:.8rem}
+.svc p{font-size:.95rem;opacity:.75}
+
+/* PROJECTS */
+.proj-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:1.5rem}
+.proj{position:relative;overflow:hidden;cursor:pointer;background:#000}
+.proj a{display:block;position:relative;aspect-ratio:4/3;overflow:hidden}
+.proj img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease),filter .6s}
+.proj:hover img{transform:scale(1.06);filter:brightness(.7)}
+.proj .meta{position:absolute;left:0;right:0;bottom:0;padding:1.6rem;z-index:2;background:linear-gradient(0deg,rgba(0,0,0,.85),transparent)}
+.proj .meta .tag{color:var(--gold);font-size:.72rem;letter-spacing:.25em;text-transform:uppercase;margin-bottom:.5rem;display:block}
+.proj .meta h3{font-size:1.5rem;color:var(--cream)}
+.proj.span-7{grid-column:span 7}
+.proj.span-5{grid-column:span 5}
+.proj.span-6{grid-column:span 6}
+.proj.span-4{grid-column:span 4}
+.proj.span-8{grid-column:span 8}
+.proj.span-12{grid-column:span 12;}
+.proj.span-12 a{aspect-ratio:21/9}
+
+/* CTA STRIP */
+.cta-strip{position:relative;text-align:center;padding:7rem 0;overflow:hidden}
+.cta-strip::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,12,.7),rgba(11,11,12,.9)),url("../../Drone%20Villa%20N16/A2395F28-AE60-4AB8-BB01-DEEF24115A4A.jpg") center/cover no-repeat;z-index:-1}
+.cta-strip h2{margin-bottom:1.5rem;max-width:18ch;margin-inline:auto}
+.cta-strip p{max-width:52ch;margin:0 auto 2.5rem}
+
+/* PROJECT PAGE */
+.project-block{margin-bottom:6rem}
+.project-block .head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:2rem;gap:2rem;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:1.5rem}
+.project-block .head h2{font-size:clamp(1.7rem,3vw,2.6rem)}
+.project-block .head .tag{color:var(--gold);font-size:.75rem;letter-spacing:.28em;text-transform:uppercase;display:block;margin-bottom:.6rem}
+.project-block .head p{max-width:46ch;font-size:.95rem}
+.gallery{display:grid;grid-template-columns:repeat(12,1fr);gap:1rem}
+.gallery .item{overflow:hidden;background:#000}
+.gallery .item img,.gallery .item video{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.gallery .item:hover img{transform:scale(1.04)}
+.gallery .c-12{grid-column:span 12;aspect-ratio:21/9}
+.gallery .c-8{grid-column:span 8;aspect-ratio:16/10}
+.gallery .c-6{grid-column:span 6;aspect-ratio:4/3}
+.gallery .c-4{grid-column:span 4;aspect-ratio:3/4}
+.gallery .c-7{grid-column:span 7;aspect-ratio:16/10}
+.gallery .c-5{grid-column:span 5;aspect-ratio:4/5}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:5fr 7fr;gap:4rem;align-items:center}
+.about-grid .portrait{position:relative;aspect-ratio:4/5;overflow:hidden}
+.about-grid .portrait img{width:100%;height:100%;object-fit:cover;filter:grayscale(.15) contrast(1.05)}
+.about-grid .portrait::after{content:"";position:absolute;inset:0;border:1px solid var(--gold);transform:translate(20px,20px);pointer-events:none}
+.about-grid h2{margin-bottom:1.5rem}
+.about-grid p+p{margin-top:1.2rem}
+.signature{margin-top:2rem;font-family:"Playfair Display",serif;font-style:italic;color:var(--gold)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:3rem;padding-top:2rem;border-top:1px solid var(--line)}
+.stat .n{font-family:"Playfair Display",serif;font-size:2.4rem;color:var(--gold);display:block}
+.stat .l{font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;opacity:.7}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:5fr 7fr;gap:5rem}
+.contact-info h2{margin-bottom:1.5rem}
+.contact-info .info-item{margin-top:2rem;padding-top:2rem;border-top:1px solid var(--line)}
+.contact-info .info-item .l{color:var(--gold);font-size:.72rem;letter-spacing:.25em;text-transform:uppercase;margin-bottom:.4rem;display:block}
+form{display:grid;gap:1.4rem}
+.field{position:relative}
+.field label{position:absolute;top:1rem;left:0;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);transition:all .25s var(--ease);pointer-events:none}
+.field input,.field textarea,.field select{width:100%;background:transparent;border:none;border-bottom:1px solid var(--line);padding:1rem 0 .7rem;color:var(--cream);font-family:inherit;font-size:1rem;transition:border-color .25s}
+.field textarea{min-height:140px;resize:vertical}
+.field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--gold)}
+.field input:focus+label,.field input:not(:placeholder-shown)+label,
+.field textarea:focus+label,.field textarea:not(:placeholder-shown)+label,
+.field select:focus+label,.field select:valid+label{top:-.6rem;font-size:.68rem;color:var(--gold)}
+.field select{appearance:none;cursor:pointer}
+.row-2{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
+.consent{display:flex;gap:.7rem;align-items:flex-start;font-size:.82rem;opacity:.7}
+.consent input{accent-color:var(--gold)}
+.success{display:none;padding:2rem;border:1px solid var(--gold);background:rgba(201,169,106,.08);text-align:center}
+.success.show{display:block;animation:fade .5s var(--ease)}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* FOOTER */
+footer{border-top:1px solid var(--line);padding:3rem 0 2rem;background:var(--bg-2)}
+footer .row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1.5rem}
+footer p{font-size:.82rem;opacity:.55}
+footer .social{display:flex;gap:1.5rem}
+footer .social a{font-size:.82rem;letter-spacing:.15em;text-transform:uppercase;opacity:.7;transition:color .2s,opacity .2s}
+footer .social a:hover{color:var(--gold);opacity:1}
+
+/* PAGE HERO (sub-pages) */
+.page-hero{padding:11rem 0 4rem;border-bottom:1px solid var(--line)}
+.page-hero .eyebrow{color:var(--gold);letter-spacing:.3em;text-transform:uppercase;font-size:.8rem;margin-bottom:1rem;display:block}
+.page-hero h1{max-width:18ch}
+.page-hero p{margin-top:1.5rem;max-width:60ch;font-size:1.08rem}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.1s}.reveal.d2{transition-delay:.2s}.reveal.d3{transition-delay:.3s}.reveal.d4{transition-delay:.4s}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .nav ul{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(11,11,12,.96);backdrop-filter:blur(14px);flex-direction:column;padding:1.5rem;gap:1.2rem;border-top:1px solid var(--line)}
+  .nav ul.open{display:flex}
+  .burger{display:block}
+  .proj.span-7,.proj.span-5,.proj.span-6,.proj.span-4,.proj.span-8{grid-column:span 12}
+  .gallery .c-12,.gallery .c-8,.gallery .c-6,.gallery .c-4,.gallery .c-7,.gallery .c-5{grid-column:span 12;aspect-ratio:4/3}
+  .about-grid,.contact-grid{grid-template-columns:1fr;gap:3rem}
+  .row-2{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(3,1fr);gap:1rem}
+  .stat .n{font-size:1.7rem}
+}
